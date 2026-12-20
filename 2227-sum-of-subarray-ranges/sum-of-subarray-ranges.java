@@ -1,21 +1,15 @@
 class Solution {
     public long subArrayRanges(int[] nums) {
         int n=nums.length;
-
         long sum=0;
-        TreeSet<Integer> set=new TreeSet<>();
-        for(int i=0;i<n;i++){
-            
-            set.clear();
-            
-
+        for(int i=0;i<n;i++){ 
+            int max=Integer.MIN_VALUE;
+            int min=Integer.MAX_VALUE;
             for(int j=i;j<n;j++){
-
-                set.add(nums[j]);
-                sum+=(long)set.last()-set.first();
+                max=Math.max(max,nums[j]);
+                min=Math.min(min,nums[j]);
+                sum+=(long)max-min;
             }
-            
-
         }
         return sum;
 
