@@ -11,25 +11,27 @@
  */
 public class Solution {
     public ListNode detectCycle(ListNode head) {
-        Set<ListNode> set=new HashSet<>();
         if(head==null) return null;
 
         ListNode slow=head;
         ListNode fast=head;
-        while(fast!=null){
-            if(set.contains(slow) ){
+        while( fast!=null && fast.next!=null ){
+            
+            slow=slow.next;
+            fast=fast.next.next;
+
+
+            if(slow==fast){
+                
+                slow=head;
+                while(slow!=fast){
+                    slow=slow.next;
+                    fast=fast.next;
+                }
                 return slow;
             }
-            
-            if(set.contains(fast)){
-                return fast;
-            }
-            set.add(slow);
-            set.add(fast);
-            slow=slow.next;
-            fast=fast.next;
         }
-        return fast;
+        return null;
         
         
     }
